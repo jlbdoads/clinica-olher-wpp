@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting to WhatsApp - Clínica Olher</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            text-align: center; 
+            background: #0a1628;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .logo {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+        
+        .loader { 
+            margin: 30px auto; 
+            border: 5px solid #f3f3f3; 
+            border-top: 5px solid #2563eb; 
+            border-radius: 50%; 
+            width: 50px; 
+            height: 50px; 
+            animation: spin 1s linear infinite; 
+        }
+        
+        @keyframes spin { 
+            0% { transform: rotate(0deg); } 
+            100% { transform: rotate(360deg); } 
+        }
+        
+        h1 {
+            color: #0a1628;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        p { 
+            color: #666; 
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Logo Olher -->
+        <img src="images/logo.jpg" alt="Clínica Olher" class="logo">
+        
+        <div class="loader"></div>
+        <p>Aguarde, redirecionando para o WhatsApp...</p>
+        <p style="font-size: 14px;">Em poucos segundos você será atendido</p>
+        
+        <p style="font-size: 12px; margin-top: 30px;">
+            Se não for redirecionado automaticamente, <a id="whatsapp-link" href="#">clique aqui</a>.
+        </p>
+    </div>
+
+    <script>
+        // Número de telefone do WhatsApp (apenas números)
+        const phoneNumber = '5544988161242';
+        
+        // Mensagem
+        const message = 'Olá, gostaria de agendar uma consulta, pode me ajudar?';
+        
+        // Codifica a mensagem para URL
+        const encodedMessage = encodeURIComponent(message);
+        
+        // Monta o link do WhatsApp
+        const whatsappLink = 'https://wa.me/' + phoneNumber + '?text=' + encodedMessage;
+        
+        // Atualiza o link de fallback
+        document.getElementById('whatsapp-link').href = whatsappLink;
+        
+        // Função de Redirecionamento
+        function redirect() {
+            window.location.href = whatsappLink;
+        }
+        
+        // Redireciona após 1.5 segundos
+        setTimeout(redirect, 1500);
+    </script>
+
+</body>
+</html>
